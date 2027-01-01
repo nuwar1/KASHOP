@@ -3,10 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using KASHOP.DAL.Dto;
 
 namespace KASHOP.BLL.Services
 {
-    internal interface ICartService
+    public interface ICartService
     {
+        Task<Result<bool>> AddToCart(string userId, CartItemRequest request);
+        Task<Result<List<CartItemResponse>>> GetCart(string userId); 
     }
 }

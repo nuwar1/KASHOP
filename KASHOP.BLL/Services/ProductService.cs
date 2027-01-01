@@ -50,7 +50,7 @@ namespace KASHOP.BLL.Services
         public async Task<Result<List<ProductResponse>>> GetAllProducts()
         {
             var products = await _unitOfWork.ProductRepository.GetAllAsync(
-                new string[] { nameof(Product.ProductTranslations), nameof(Product.Category) });
+                includes: new string[] { nameof(Product.ProductTranslations), nameof(Product.Category) });
 
             return Result<List<ProductResponse>>.Ok(products.Adapt<List<ProductResponse>>());
         }

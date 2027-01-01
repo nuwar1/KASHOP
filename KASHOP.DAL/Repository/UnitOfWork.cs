@@ -14,6 +14,7 @@ namespace KASHOP.DAL.Repository
         private ICategoryRepository? _categoryRepository;
 
         private IProductRepository? _productRepository;
+        private ICartRepository? _cartRepository;
         public ICategoryRepository CategoryRepository { 
             get{
                 if(_categoryRepository == null)
@@ -31,6 +32,17 @@ namespace KASHOP.DAL.Repository
                     _productRepository = new ProductRepository(_context);
                 }
                 return _productRepository;
+            }
+        }
+        public ICartRepository CartRepository
+        {
+            get
+            {
+                if (_cartRepository == null)
+                {
+                    _cartRepository = new CartRepository(_context);
+                }
+                return _cartRepository;
             }
         }
         public UnitOfWork(ApplicationDbContext context)

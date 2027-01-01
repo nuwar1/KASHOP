@@ -1,11 +1,43 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using System.Security.Claims;
+using Azure.Core;
+using KASHOP.BLL.Services;
+using KASHOP.DAL.Dto;
+using KASHOP.PL.Resources;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace KASHOP.PL.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CartController : ControllerBase
+    [Authorize]
+    public class CartsController : BaseApiController
     {
+        private readonly IStringLocalizer<SharedResources> _localizer;
+        private readonly ICartService _cartService;
+
+        public CartsController(IStringLocalizer<SharedResources> localizer, ICartService cartService)
+        {
+            _localizer = localizer;
+            _cartService = cartService;
+        }
+
+        [HttpPost("")]
+        public async Task<IActionResult> AddToCart(CartItemRequest request)
+        {
+            var result = await _cartService.AddToCart(CurrentUserId, request);
+
+            return result.Success ? Ok(result) : BadRequest(result);
+        }
+
+        [HttpGet("")]
+        public async Task<IActionResult> GetCart()
+        {
+            var result = await _cartService.GetCart(CurrentUserId);
+
+            return result.Success ? Ok(result) : BadRequest(result);
+        }
     }
 }

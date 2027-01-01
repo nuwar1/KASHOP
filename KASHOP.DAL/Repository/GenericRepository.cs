@@ -22,9 +22,10 @@ namespace KASHOP.DAL.Repository
             await _context.AddAsync(entity);
             return entity;
         }
-        public async Task<List<T>> GetAllAsync(string[]? includes = null)
+        public async Task<List<T>> GetAllAsync(Expression<Func<T, bool>> ? filter = null, string[]? includes = null)
         {
-            IQueryable<T> query = _context.Set<T>();
+            IQueryable<T> query = _context.Set<T>(); 
+
             if(includes != null)
             {
                 foreach(var include in includes)
@@ -32,6 +33,11 @@ namespace KASHOP.DAL.Repository
                     query = query.Include(include);
                 }
             }
+            if(filter is not null) 
+            {
+                query = query.Where(filter);
+            }
+
             return await query.ToListAsync();
              
         }

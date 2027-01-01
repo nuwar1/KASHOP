@@ -33,7 +33,7 @@ namespace KASHOP.BLL.Services
         public async Task<Result<List<CategoryResponse>>> GetAllCategories()
         {
             var categories = await _unitOfWork.CategoryRepository.GetAllAsync(
-            new string[] { nameof(Category.CategoryTranslations) }
+            includes: new string[] { nameof(Category.CategoryTranslations) }
             );
 
             return Result<List<CategoryResponse>>.Ok(categories.Adapt<List<CategoryResponse>>());
