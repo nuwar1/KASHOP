@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Azure.Core;
 using KASHOP.DAL.Dto;
 using KASHOP.DAL.Models;
 using KASHOP.DAL.Repository;
@@ -85,6 +86,31 @@ namespace KASHOP.BLL.Services
 
             return affectedRows > 0 ? Result<bool>.Ok(true, "Removed from cart succesfully")
                 : Result<bool>.Fail("Failed to remove from cart");
+        }
+
+        public async Task<Result<bool>> UpdateQuantity(string userId, int productId, int count)
+        {
+            if(count < 0)
+            {
+                return Result<bool>.Fail("Count must be greater than zero");
+            }
+
+            var cartItem = await _unitOfWork.CartRepository.GetOne(
+                filter: c => c.UserId == userId && c.ProductId == productId,
+                includes: new string[] {nameof(CartItem.Product)}
+                );
+
+            if(cartItem.Product.Quantity < count)
+            {
+                return Result<bool>.Fail("Not enough items available in stock");
+            }
+
+            cartItem.Count = count;
+
+            var affectedRows = await _unitOfWork.CompleteAsync();
+
+            return affectedRows > 0 ? Result<bool>.Ok(true, "Quantity updated succesfully")
+                : Result<bool>.Fail("Failed to update quantity");
         }
     }
 }

@@ -47,5 +47,13 @@ namespace KASHOP.PL.Controllers
 
             return result.Success ? Ok(result) : BadRequest(result);
         }
+
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> UpdateItemQuantity([FromRoute] int id, [FromBody] UpdateCartRequest request)
+        {
+            var result = await _cartService.UpdateQuantity(CurrentUserId, id, request.Count);
+
+            return result.Success ? Ok(result) : BadRequest(result);
+        }
     }
 }
