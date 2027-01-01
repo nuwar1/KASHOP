@@ -112,5 +112,27 @@ namespace KASHOP.BLL.Services
             return affectedRows > 0 ? Result<bool>.Ok(true, "Quantity updated succesfully")
                 : Result<bool>.Fail("Failed to update quantity");
         }
+
+        public async Task<Result<bool>> ClearCart(string userId)
+        {
+            var cartItems = await _unitOfWork.CartRepository.GetAllAsync(
+                filter: c => c.UserId == userId
+            );
+
+            if (!cartItems.Any())
+            {
+                return Result<bool>.Ok(true, "Cart is already empty");
+            }
+
+            foreach (var item in cartItems)
+            {
+                _unitOfWork.CartRepository.Delete(item);
+            }
+
+            var affectedRows = await _unitOfWork.CompleteAsync();
+
+            return affectedRows > 0 ? Result<bool>.Ok(true, "Cart cleared successfully")
+                : Result<bool>.Fail("Failed to clear cart");
+        }
     }
 }

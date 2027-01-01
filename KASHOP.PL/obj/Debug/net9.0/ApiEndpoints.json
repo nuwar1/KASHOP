@@ -80,6 +80,16 @@
   },
   {
     "ContainingType": "KASHOP.PL.Controllers.CartsController",
+    "Method": "ClearCart",
+    "RelativePath": "api/Carts",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "KASHOP.PL.Controllers.CartsController",
     "Method": "DeleteItem",
     "RelativePath": "api/Carts/{id}",
     "HttpMethod": "DELETE",
