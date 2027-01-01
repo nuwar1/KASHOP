@@ -39,5 +39,13 @@ namespace KASHOP.PL.Controllers
 
             return result.Success ? Ok(result) : BadRequest(result);
         }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteItem([FromRoute] int id)
+        {
+            var result = await _cartService.RemoveFromCart(CurrentUserId, id);
+
+            return result.Success ? Ok(result) : BadRequest(result);
+        }
     }
 }

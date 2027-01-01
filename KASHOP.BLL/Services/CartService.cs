@@ -69,5 +69,22 @@ namespace KASHOP.BLL.Services
 
             return Result<List<CartItemResponse>>.Ok(response);
         }
+        public async Task<Result<bool>> RemoveFromCart(string userId, int productId)
+        {
+            var cartItem = await _unitOfWork.CartRepository.GetOne(
+                c => c.UserId == userId && c.ProductId == productId
+                );
+
+            if (cartItem is null)
+            {
+                return Result<bool>.Fail("Cart item not found");
+            }
+
+            _unitOfWork.CartRepository.Delete( cartItem );
+            var affectedRows = await _unitOfWork.CompleteAsync();
+
+            return affectedRows > 0 ? Result<bool>.Ok(true, "Removed from cart succesfully")
+                : Result<bool>.Fail("Failed to remove from cart");
+        }
     }
 }

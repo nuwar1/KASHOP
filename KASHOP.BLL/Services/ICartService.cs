@@ -10,6 +10,7 @@ namespace KASHOP.BLL.Services
     public interface ICartService
     {
         Task<Result<bool>> AddToCart(string userId, CartItemRequest request);
-        Task<Result<List<CartItemResponse>>> GetCart(string userId); 
+        Task<Result<List<CartItemResponse>>> GetCart(string userId);
+        Task<Result<bool>> RemoveFromCart(string userId, int productId);
     }
 }
